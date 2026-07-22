@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeAlpha Advanced Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/calculator.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="calculator" aria-label="Advanced calculator">
+      <header class="calculator__header">
+        <div class="brand">
+          <img src="assets/icons/calculator.svg" alt="" aria-hidden="true">
+          <div>
+            <p>CodeAlpha</p>
+            <h1>Calculator</h1>
+          </div>
+        </div>
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+          <span aria-hidden="true">◐</span>
+        </button>
+      </header>
+
+      <div class="screen" aria-live="polite">
+        <div class="screen__expression" id="expressionDisplay">0</div>
+        <div class="screen__result" id="resultPreview">Ready</div>
+      </div>
+
+      <div class="quick-actions" aria-label="Quick actions">
+        <button type="button" data-action="copy">Copy</button>
+        <button type="button" data-action="clear-history">Clear History</button>
+      </div>
+
+      <div class="keypad" aria-label="Calculator controls">
+        <button class="key key--control" type="button" data-action="clear">AC</button>
+        <button class="key key--control" type="button" data-action="delete">DEL</button>
+        <button class="key key--control" type="button" data-value="%">%</button>
+        <button class="key key--operator" type="button" data-value="÷">÷</button>
+
+        <button class="key key--function" type="button" data-value="(">(</button>
+        <button class="key key--function" type="button" data-value=")">)</button>
+        <button class="key key--function" type="button" data-action="toggle-sign">±</button>
+        <button class="key key--operator" type="button" data-value="×">×</button>
+
+        <button class="key" type="button" data-value="7">7</button>
+        <button class="key" type="button" data-value="8">8</button>
+        <button class="key" type="button" data-value="9">9</button>
+        <button class="key key--operator" type="button" data-value="−">−</button>
+
+        <button class="key" type="button" data-value="4">4</button>
+        <button class="key" type="button" data-value="5">5</button>
+        <button class="key" type="button" data-value="6">6</button>
+        <button class="key key--operator" type="button" data-value="+">+</button>
+
+        <button class="key" type="button" data-value="1">1</button>
+        <button class="key" type="button" data-value="2">2</button>
+        <button class="key" type="button" data-value="3">3</button>
+        <button class="key key--equals" type="button" data-action="equals">=</button>
+
+        <button class="key key--zero" type="button" data-value="0">0</button>
+        <button class="key" type="button" data-value=".">.</button>
+      </div>
+    </section>
+
+    <aside class="history-panel" aria-label="Calculation history">
+      <div class="history-panel__header">
+        <h2>History</h2>
+        <span id="historyCount">0</span>
+      </div>
+      <ol class="history-list" id="historyList"></ol>
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

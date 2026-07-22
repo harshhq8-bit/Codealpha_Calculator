@@ -1,0 +1,338 @@
+:root {
+  color-scheme: dark;
+  --bg: #111318;
+  --surface: #1b1f28;
+  --surface-2: #252b36;
+  --surface-3: #303847;
+  --text: #f6f8fb;
+  --muted: #9ea8b8;
+  --line: rgba(255, 255, 255, 0.1);
+  --accent: #40c7a7;
+  --accent-2: #f6c15b;
+  --danger: #ff6b6b;
+  --shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+}
+
+:root.light {
+  color-scheme: light;
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --surface-2: #edf1f5;
+  --surface-3: #dce3ea;
+  --text: #151923;
+  --muted: #5d6877;
+  --line: rgba(10, 18, 28, 0.12);
+  --accent: #117e68;
+  --accent-2: #b86f00;
+  --danger: #c83d3d;
+  --shadow: 0 24px 70px rgba(35, 44, 55, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 15% 15%, rgba(64, 199, 167, 0.16), transparent 28rem),
+    radial-gradient(circle at 90% 20%, rgba(246, 193, 91, 0.13), transparent 24rem),
+    linear-gradient(135deg, #111318 0%, var(--bg) 58%, #171a1f 100%);
+  display: grid;
+  place-items: center;
+  padding: 28px;
+}
+
+:root.light body {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(17, 126, 104, 0.12), transparent 28rem),
+    radial-gradient(circle at 90% 20%, rgba(184, 111, 0, 0.13), transparent 24rem),
+    linear-gradient(135deg, #f7f9fb 0%, var(--bg) 100%);
+}
+
+button {
+  border: 0;
+  font: inherit;
+}
+
+.app-shell {
+  width: min(100%, 980px);
+  display: grid;
+  grid-template-columns: minmax(320px, 410px) minmax(260px, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.calculator,
+.history-panel {
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.calculator {
+  padding: 18px;
+}
+
+.calculator__header,
+.history-panel__header,
+.brand,
+.quick-actions {
+  display: flex;
+  align-items: center;
+}
+
+.calculator__header,
+.history-panel__header {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  gap: 12px;
+}
+
+.brand img {
+  width: 42px;
+  height: 42px;
+}
+
+.brand p,
+.brand h1,
+.history-panel h2 {
+  margin: 0;
+}
+
+.brand p {
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.brand h1,
+.history-panel h2 {
+  font-size: 1.3rem;
+  line-height: 1.15;
+}
+
+.icon-button {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.screen {
+  min-height: 136px;
+  margin: 18px 0 14px;
+  padding: 20px;
+  border-radius: 8px;
+  background: #0b0d12;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  align-content: end;
+  gap: 10px;
+  overflow: hidden;
+}
+
+:root.light .screen {
+  background: #17202a;
+  color: #f6f8fb;
+}
+
+.screen__expression {
+  min-height: 44px;
+  color: inherit;
+  font-size: clamp(1.8rem, 7vw, 2.9rem);
+  line-height: 1.1;
+  font-weight: 800;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.screen__result {
+  min-height: 22px;
+  color: #9ddcca;
+  font-size: 1rem;
+  text-align: right;
+}
+
+.quick-actions {
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.quick-actions button {
+  flex: 1;
+  min-height: 38px;
+  border-radius: 8px;
+  color: var(--muted);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.key {
+  aspect-ratio: 1 / 0.75;
+  min-height: 58px;
+  border-radius: 8px;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  font-size: 1.2rem;
+  font-weight: 800;
+  transition: transform 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.key:hover,
+.quick-actions button:hover,
+.icon-button:hover {
+  background: var(--surface-3);
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+}
+
+.key:active,
+.quick-actions button:active,
+.icon-button:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.key--operator {
+  color: #08130f;
+  background: var(--accent);
+}
+
+.key--operator:hover {
+  background: color-mix(in srgb, var(--accent) 86%, white);
+}
+
+.key--control {
+  color: var(--danger);
+}
+
+.key--function {
+  color: var(--accent-2);
+}
+
+.key--equals {
+  grid-row: span 2;
+  aspect-ratio: auto;
+  color: #191005;
+  background: var(--accent-2);
+}
+
+.key--equals:hover {
+  background: color-mix(in srgb, var(--accent-2) 86%, white);
+}
+
+.key--zero {
+  grid-column: span 2;
+  aspect-ratio: auto;
+}
+
+.history-panel {
+  padding: 18px;
+  min-height: 100%;
+}
+
+.history-panel__header {
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.history-panel__header span {
+  min-width: 34px;
+  height: 28px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--accent);
+  background: var(--surface-2);
+  font-weight: 800;
+}
+
+.history-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  max-height: 476px;
+  overflow: auto;
+  display: grid;
+  gap: 10px;
+}
+
+.history-list li {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.history-list .expression {
+  color: var(--muted);
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.history-list .answer {
+  margin-top: 4px;
+  font-size: 1.25rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.history-empty {
+  color: var(--muted);
+  cursor: default;
+}
+
+@media (max-width: 760px) {
+  body {
+    padding: 14px;
+    place-items: start center;
+  }
+
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .history-panel {
+    min-height: 220px;
+  }
+
+  .history-list {
+    max-height: 250px;
+  }
+}
+
+@media (max-width: 420px) {
+  .calculator,
+  .history-panel {
+    padding: 14px;
+  }
+
+  .key {
+    min-height: 52px;
+    font-size: 1.05rem;
+  }
+}
